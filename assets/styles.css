@@ -1,0 +1,344 @@
+/* ============================================================
+   LINK-HUB TEMPLATE — Design System
+   ------------------------------------------------------------
+   A dark, premium "link in bio" / personal-brand landing page.
+   Everything is driven by the CSS variables in :root below —
+   change those to re-theme the whole site in seconds.
+
+   Sections / sub-pages can opt into an accent theme by adding
+   a theme class to .wrap  ( .t-green  or  .t-red ).
+   ============================================================ */
+
+/* ---------- 1. THEME TOKENS (edit these!) ------------------ */
+:root{
+  /* surfaces */
+  --bg:#08090a;          /* page background        */
+  --bg-2:#0e1012;        /* card gradient bottom   */
+  --panel:#131517;       /* card / panel           */
+  --panel-2:#17191c;     /* link card              */
+
+  /* text */
+  --text:#f2f4f6;
+  --text-dim:#98a0aa;
+
+  /* shape */
+  --radius:18px;
+
+  /* fonts */
+  --font-display:"Archivo Black", sans-serif;
+  --font-body:"Space Grotesk", sans-serif;
+
+  /* ACCENT (default = cool silver). Each theme class overrides these. */
+  --ac:#c9d1dc;          /* main accent            */
+  --ac2:#f1f4f8;         /* accent light           */
+  --acd:#707a87;         /* accent dark            */
+  --acb:#c9d1dc29;       /* accent border (subtle) */
+  --acbs:#c9d1dc80;      /* accent border (strong) */
+  --acglow:#c9d1dc1a;    /* accent glow            */
+  --btn-text:#0a0a0a;    /* text on accent button  */
+}
+
+/* Accent theme: GREEN  (apply on .wrap, e.g. <div class="wrap t-green">) */
+.t-green{
+  --ac:#00e701; --ac2:#86ff7e; --acd:#0d8f0d;
+  --acb:#00e70133; --acbs:#00e7018c; --acglow:#00e70117; --btn-text:#0b0e0f;
+}
+/* Accent theme: RED */
+.t-red{
+  --ac:#c4504a; --ac2:#e08a84; --acd:#8a3833;
+  --acb:#c4504a38; --acbs:#c4504a8c; --acglow:#c4504a17; --btn-text:#fff;
+}
+
+/* ---------- 2. RESET / BASE -------------------------------- */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{max-width:100vw;overflow-x:hidden}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+}
+button{color:inherit;background:none;border:none;font-family:inherit}
+a{color:inherit}
+
+/* ---------- 3. ANIMATED BACKGROUND ------------------------- */
+.ambient{
+  position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(950px 520px at 50% -10%,#c9d1dc14,transparent 60%),
+    radial-gradient(700px 500px at 85% 110%,#c9d1dc0a,transparent 60%),
+    var(--bg);
+}
+/* subtle film grain */
+.grain{
+  position:fixed;inset:0;z-index:-1;opacity:.04;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* floating blurred orbs */
+.bg-orb{position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(90px);will-change:transform}
+.bg-orb.o1{width:560px;height:560px;top:-180px;left:-120px;background:radial-gradient(circle,#c9d1dc16,#0000 65%);animation:drift1 26s ease-in-out infinite alternate}
+.bg-orb.o2{width:480px;height:480px;bottom:-160px;right:-100px;background:radial-gradient(circle,#c9d1dc0f,#0000 65%);animation:drift2 32s ease-in-out infinite alternate}
+.bg-orb.o3{width:380px;height:380px;top:38%;left:55%;background:radial-gradient(circle,#c9d1dc0b,#0000 65%);animation:drift3 38s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(140px,90px) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-120px,-80px) scale(1.1)}}
+@keyframes drift3{to{transform:translate(-90px,70px) scale(.9)}}
+
+/* rising particles (spans injected by main.js) */
+#particles{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#particles span{position:absolute;bottom:-6px;border-radius:50%;background:#c9d1dc;opacity:0;animation:rise linear infinite}
+@keyframes rise{
+  0%{opacity:0;transform:translateY(0)}
+  8%{opacity:var(--po,.35)}
+  90%{opacity:var(--po,.35)}
+  to{opacity:0;transform:translateY(-110vh)}
+}
+/* moving sheen across the page */
+.bg-sheen{position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:linear-gradient(115deg,#0000 42%,#c9d1dc09,#0000 58%);animation:sheen 14s ease-in-out infinite}
+@keyframes sheen{0%,to{transform:translateX(-30%)}50%{transform:translateX(30%)}}
+
+@media(prefers-reduced-motion:reduce){
+  .bg-orb,.bg-sheen,#particles span{animation:none}
+  #particles span{opacity:.18}
+}
+
+/* ---------- 4. LAYOUT -------------------------------------- */
+.wrap{max-width:1420px;margin:0 auto;padding:0 24px 100px}
+.view{animation:fadeUp .5s both}
+
+/* ---------- 5. HERO (landing page header) ------------------ */
+.hero{text-align:center;padding:68px 0 54px;animation:fadeDown .9s both}
+.avatar-ring{
+  width:140px;height:140px;margin:0 auto 24px;padding:3px;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--ac2),transparent 30%,var(--ac) 50%,transparent 80%,var(--ac2));
+  animation:spin 6s linear infinite;
+}
+.avatar-ring img{display:block;width:100%;height:100%;border-radius:50%;border:3px solid var(--bg);object-fit:cover;animation:spin 6s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero h1{
+  font-family:var(--font-display);font-size:clamp(2.5rem,8vw,3.8rem);letter-spacing:.06em;
+  background:linear-gradient(180deg,#fff 0%,var(--ac) 55%,var(--acd) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 24px #c9d1dc38);
+}
+.hero .tag{margin-top:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.42em;font-size:.8rem;font-weight:500}
+.hero .divider{width:80px;height:2px;margin:28px auto 0;background:linear-gradient(90deg,transparent,var(--ac),transparent)}
+
+/* ---------- 6. TIER CARDS (the 3 big sections) ------------- */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:52px;align-items:stretch}
+.tier{
+  position:relative;display:flex;flex-direction:column;overflow:hidden;
+  min-height:780px;padding:74px 44px 53px;text-align:center;cursor:pointer;
+  border:1px solid var(--acb);border-radius:22px;
+  background:linear-gradient(180deg,var(--panel) 0%,var(--bg-2) 100%);
+  transition:transform .55s cubic-bezier(.2,.8,.2,1),border-color .45s,box-shadow .55s cubic-bezier(.2,.8,.2,1);
+  animation:fadeUp .8s both;
+}
+.tier:first-child{animation-delay:.1s}
+.tier:nth-child(2){animation-delay:.22s}
+.tier:nth-child(3){animation-delay:.34s}
+.tier:hover{transform:translateY(-9px);border-color:var(--acbs);box-shadow:0 22px 70px var(--acglow),0 0 0 1px var(--acb),inset 0 0 60px var(--acglow)}
+.tier::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;opacity:0;background:linear-gradient(90deg,transparent,var(--ac),transparent);transition:opacity .35s}
+.tier:hover::before{opacity:1}
+.tier::after{content:"";position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:340px;height:170px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,var(--acglow),transparent)}
+.tier .num{width:max-content;margin:0 auto 28px;padding:10px 16px;font-family:var(--font-display);font-size:1.15rem;color:var(--acd);border:1px solid var(--acb);border-radius:10px}
+.tier h2{font-family:var(--font-display);font-size:clamp(1.7rem,3.3vw,2.3rem);line-height:1.25;letter-spacing:.05em}
+.tier .sub{margin-top:14px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.16em;font-size:.98rem}
+.tier .tdiv{width:68px;height:2px;margin:34px auto;background:linear-gradient(90deg,transparent,var(--ac),transparent)}
+.tier ul{flex:1;display:flex;flex-direction:column;gap:23px;list-style:none;text-align:left}
+.tier li{display:flex;align-items:flex-start;gap:15px;font-size:1.2rem;color:var(--text)}
+.tier li .tick{flex-shrink:0;color:var(--ac);font-weight:700}
+.tier li small{display:block;margin-top:5px;color:var(--text-dim);font-size:.97rem}
+.tier li.muted{color:var(--text-dim)}
+.enter-btn{
+  width:100%;margin-top:42px;padding:24px 10px;cursor:pointer;
+  font-family:var(--font-display);font-size:1.15rem;letter-spacing:.14em;color:var(--btn-text);
+  background:linear-gradient(90deg,var(--ac2),var(--ac));border:none;border-radius:15px;
+  transition:transform .25s,box-shadow .25s;
+}
+.t-red .enter-btn{background:linear-gradient(90deg,var(--ac),#a83c36)}
+.tier:hover .enter-btn{transform:translateY(-2px);box-shadow:0 10px 32px var(--acglow),0 6px 20px #0006}
+.corner-badge{
+  position:absolute;top:25px;right:25px;display:flex;align-items:center;justify-content:center;
+  width:46px;height:46px;color:var(--ac);border:1px solid var(--acb);background:var(--acglow);border-radius:12px;
+}
+
+/* ---------- 7. SUB-PAGE HEADER ----------------------------- */
+.page-top{display:flex;align-items:center;gap:16px;padding:36px 0 8px}
+.back-btn{
+  display:flex;align-items:center;gap:8px;padding:11px 20px;cursor:pointer;text-decoration:none;
+  font-family:var(--font-body);font-size:.84rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ac);background:var(--panel);border:1px solid var(--acb);border-radius:999px;
+  transition:border-color .25s,transform .25s;
+}
+.back-btn:hover{border-color:var(--acbs);transform:translateX(-3px)}
+.page-head{padding:18px 0 38px;text-align:center}
+.page-head .num{width:max-content;margin:0 auto 16px;padding:7px 11px;font-family:var(--font-display);font-size:.85rem;color:var(--acd);border:1px solid var(--acb);border-radius:8px}
+.page-head .plogo{display:flex;justify-content:center;margin-bottom:14px;color:var(--ac)}
+.page-head h2{
+  font-family:var(--font-display);font-size:clamp(1.8rem,5.5vw,2.7rem);letter-spacing:.05em;
+  background:linear-gradient(180deg,#fff,var(--ac) 60%,var(--acd));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.page-head .sub{margin-top:9px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.2em;font-size:.8rem}
+
+/* ---------- 8. LINK CARDS ---------------------------------- */
+.links-col{display:flex;flex-direction:column;gap:20px;max-width:900px;margin:0 auto}
+.link-card{
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;overflow:hidden;
+  width:100%;padding:27px 30px;text-align:left;text-decoration:none;cursor:pointer;
+  font-family:var(--font-body);color:var(--text);
+  background:var(--panel-2);border:1px solid #ffffff0d;border-radius:17px;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .35s,background .35s,box-shadow .45s;
+}
+.link-card:hover{transform:translateX(6px);border-color:var(--acbs);background:#1c1f23;box-shadow:0 12px 40px var(--acglow)}
+.lead,.link-card .info,.arrow{position:relative;z-index:1}
+.lead{display:flex;align-items:center;gap:17px;min-width:0}
+.link-card .info b{display:block;font-size:1.18rem;letter-spacing:.02em}
+.link-card .info span{color:var(--text-dim);font-size:.92rem}
+.arrow{flex-shrink:0;color:var(--ac);font-size:1.3rem;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.link-card:hover .arrow{transform:translateX(4px)}
+
+/* premium / highlighted card with shimmer */
+.link-card.premium{border:1px solid var(--acbs);background:linear-gradient(135deg,var(--acglow),transparent 55%),var(--panel-2)}
+.link-card.premium::after{content:"";position:absolute;inset:0;transform:translateX(-100%);pointer-events:none;background:linear-gradient(110deg,transparent 38%,var(--acglow) 50%,transparent 62%);animation:shimmerSlow 5.5s ease-in-out infinite}
+@keyframes shimmerSlow{0%{transform:translateX(-100%)}55%,to{transform:translateX(100%)}}
+
+/* locked / coming-soon card */
+.link-card.locked{cursor:default;border:1px dashed var(--acbs)}
+.link-card.locked:hover{transform:none;background:var(--panel-2)}
+.link-card.locked::before{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(110deg,transparent 35%,var(--acglow) 50%,transparent 65%);animation:shimmer 4s infinite}
+
+/* ---------- 9. ICONS (link-card avatars) ------------------- */
+.icon{
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  width:50px;height:50px;color:var(--ac);border:1px solid var(--acb);background:var(--acglow);border-radius:13px;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1);
+}
+.link-card:hover .icon{transform:scale(1.06)}
+.icon.ig{color:#fff;border:none;background:radial-gradient(circle at 30% 110%,#fdf497,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+.icon.tt{color:#fff;background:#000;border:1px solid #ffffff24}
+.icon.tt svg{filter:drop-shadow(1.2px 0 #fe2c55) drop-shadow(-1.2px 0 #25f4ee)}
+.icon.x{color:#fff;background:#000;border:1px solid #ffffff24}
+.icon.sc{color:#0a0a0a;background:#fffc00;border:none}
+.icon.dc{color:#fff;background:#5865f2;border:none}
+.icon.yt{color:#fff;background:#ff0000;border:none}
+.icon.globe{color:#6fb3e8;background:#10243a;border:1px solid #6fb3e84d}
+.icon.trophy{color:#f4c430;background:#1f1809;border:1px solid #f4c4304d}
+
+/* ---------- 10. PILLS / BADGES ----------------------------- */
+.pill{
+  display:inline-block;margin-left:8px;padding:4px 10px;vertical-align:2px;
+  font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--btn-text);
+  background:linear-gradient(90deg,var(--ac2),var(--ac));border-radius:999px;
+}
+.pill.ghost{color:var(--ac);background:none;border:1px solid var(--acbs)}
+
+/* live indicator dot */
+.live-dot{display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:#e3342f;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.5}}
+
+/* ---------- 11. SCHEDULE BANNERS --------------------------- */
+.sched{margin:10px 0 56px}
+.sched-label{margin-bottom:24px;text-align:center;text-transform:uppercase;letter-spacing:.3em;font-size:.78rem;color:var(--text-dim)}
+.banners{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.banner{padding:0;text-align:center;cursor:pointer;background:none;border:none}
+.banner .bthumb{
+  position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  width:100%;aspect-ratio:16/9;font-family:var(--font-display);font-size:2.2rem;color:var(--acd);
+  border:1px solid var(--acb);border-radius:16px;background:#101312 linear-gradient(135deg,#0b0e0f,#15211380);
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+.banner .bthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.banner:hover .bthumb{transform:translateY(-6px) scale(1.02);border-color:var(--acbs);box-shadow:0 16px 48px var(--acglow)}
+.banner .bthumb::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(110deg,transparent 30%,var(--acglow) 50%,transparent 70%);animation:shimmer 3.2s infinite}
+.banner .bdate{margin-top:13px;text-transform:uppercase;letter-spacing:.14em;font-size:.82rem;color:var(--text-dim)}
+.banner .btime{margin-top:4px;font-size:.88rem;font-weight:700;letter-spacing:.06em;color:var(--ac)}
+.banner.off{opacity:.35}
+.banner.off .btime{color:var(--text-dim)}
+@keyframes shimmer{60%,to{transform:translateX(100%)}}
+
+/* ---------- 12. "COMING SOON" GRID ------------------------- */
+.soon-head{margin:64px 0 20px;text-align:center;font-family:var(--font-display);letter-spacing:.18em;font-size:.95rem;color:var(--text-dim)}
+.soon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.soon{position:relative;overflow:hidden;padding:32px 16px;text-align:center;cursor:default;border:1px dashed var(--acbs);border-radius:var(--radius);background:var(--panel)}
+.soon::before{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(110deg,transparent 35%,var(--acglow) 50%,transparent 65%);animation:shimmer 4s infinite}
+.soon .lock{font-size:1.35rem}
+.soon b{display:block;margin-top:10px;font-family:var(--font-display);font-size:1.02rem;letter-spacing:.08em}
+.soon span{display:block;margin-top:7px;text-transform:uppercase;letter-spacing:.26em;font-size:.72rem;color:var(--ac)}
+
+/* ---------- 13. BEFORE / AFTER SLIDERS --------------------- */
+.transforms{max-width:1180px;margin:78px auto 0;text-align:center}
+.tf-head{font-family:var(--font-display);font-size:clamp(1.2rem,2.4vw,1.8rem);letter-spacing:.04em;color:#fff}
+.tf-sub{margin:16px 0 34px;font-size:1rem;line-height:1.75;color:var(--text-dim)}
+.tf-sub b{color:var(--ac2,#f1f4f8)}
+.tf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.ba{position:relative;overflow:hidden;aspect-ratio:2/3;cursor:ew-resize;user-select:none;touch-action:none;border:1px solid var(--acb);border-radius:20px;background:var(--panel-2);transition:border-color .3s,box-shadow .3s}
+.ba:hover{border-color:var(--acbs);box-shadow:0 16px 50px var(--acglow)}
+.ba-after,.ba-before{position:absolute;inset:0}
+.ba-after{background:linear-gradient(160deg,#20242a,#15181c)}
+.ba-before{background:linear-gradient(160deg,#15171a,#0d0f11);clip-path:inset(0 50% 0 0)}
+.ba-after img,.ba-before img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
+.ba-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.15rem;letter-spacing:.2em;color:#3d434b}
+.ba-before .ba-ph{color:#2c3036}
+.ba-line{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:var(--ac);box-shadow:0 0 14px var(--acglow);pointer-events:none}
+.ba-grip{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;width:54px;height:54px;color:var(--ac);filter:drop-shadow(0 4px 14px #000000a6)}
+
+/* ---------- 14. MODAL (contact / address) ------------------ */
+.modal-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:#000000c7;backdrop-filter:blur(6px);animation:fadeIn .25s}
+.modal-overlay[hidden]{display:none}
+.modal{position:relative;width:100%;max-width:430px;padding:32px 30px;text-align:center;border:1px solid var(--acbs);border-radius:var(--radius);background:linear-gradient(180deg,var(--panel) 0%,var(--bg-2) 100%);box-shadow:0 0 80px var(--acglow);animation:popIn .3s cubic-bezier(.2,.8,.2,1)}
+.modal .x{position:absolute;top:14px;right:16px;cursor:pointer;font-size:1.2rem;color:var(--text-dim);transition:color .2s}
+.modal .x:hover{color:var(--ac)}
+.modal h3{font-family:var(--font-display);font-size:1.1rem;letter-spacing:.1em;background:linear-gradient(180deg,#fff,var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.modal .note{margin-top:10px;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#e08a84}
+.addr{margin:18px 0 20px;padding:19px;font-size:.97rem;line-height:1.75;letter-spacing:.03em;border:1px solid var(--acb);border-radius:12px;background:var(--panel-2)}
+.addr b{color:#fff}
+.copy-btn{width:100%;padding:15px;cursor:pointer;font-family:var(--font-display);font-size:.88rem;letter-spacing:.12em;color:#fff;background:linear-gradient(90deg,#c4504a,#a83c36);border:none;border-radius:12px;transition:transform .2s,box-shadow .2s}
+.copy-btn:hover{transform:translateY(-2px);box-shadow:0 6px 24px #c4504a59}
+.copy-btn.copied{background:#2e8b57}
+@keyframes fadeIn{0%{opacity:0}}
+@keyframes popIn{0%{opacity:0;transform:scale(.92) translateY(10px)}}
+
+/* ---------- 15. FOOTER ------------------------------------- */
+footer{margin-top:76px;text-align:center;font-size:.8rem;color:var(--text-dim)}
+footer .brand{font-family:var(--font-display);font-size:.72rem;letter-spacing:.3em;color:var(--acd)}
+
+/* ---------- 16. ENTRY ANIMATIONS --------------------------- */
+@keyframes fadeUp{0%{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes fadeDown{0%{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+
+/* ---------- 17. RESPONSIVE --------------------------------- */
+@media(max-width:940px){
+  .tiers{grid-template-columns:1fr;gap:24px}
+  .tier{min-height:0;padding:56px 26px 40px}
+  .tier h2{font-size:clamp(1.55rem,7.2vw,2.1rem);letter-spacing:.04em;word-break:keep-all;hyphens:none}
+  .tier .sub{letter-spacing:.14em;font-size:.82rem}
+  .tier ul{gap:18px}
+  .tier li{font-size:1.02rem}
+  .corner-badge{width:40px;height:40px;top:18px;right:18px}
+  .enter-btn{min-height:56px;padding:20px 10px;font-size:1rem}
+  .banners{display:flex;gap:14px;margin:0 -4px;padding:0 4px 12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .banners::-webkit-scrollbar{display:none}
+  .banner{flex:0 0 64%;min-height:48px;scroll-snap-align:start}
+  .tf-grid{grid-template-columns:1fr;gap:22px;max-width:420px;margin:0 auto}
+  .wrap{padding:0 18px 80px}
+  .hero{padding:48px 0 38px}
+  .link-card{gap:12px;min-height:64px;padding:20px 18px}
+  .icon{width:46px;height:46px;border-radius:12px}
+  .link-card .info b{font-size:1.05rem}
+  .link-card .info span{font-size:.85rem}
+  .back-btn{min-height:48px;padding:14px 18px}
+  .soon-grid{grid-template-columns:1fr;gap:14px}
+}
+@media(max-width:420px){
+  .tier{padding:48px 20px 34px}
+  .tier h2{font-size:1.6rem}
+  .wrap{padding:0 14px 72px}
+  .hero h1{font-size:2.4rem}
+  .avatar-ring{width:120px;height:120px}
+  .link-card{padding:18px 16px}
+  .link-card .info b{font-size:1rem}
+  .icon{width:42px;height:42px}
+  .page-head h2{font-size:1.8rem}
+  .banner{flex:0 0 68%}
+}

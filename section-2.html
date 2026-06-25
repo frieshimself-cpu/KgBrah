@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live / Streaming — YOURBRAND</title>
+  <meta name="description" content="Watch live, weekly schedule, and how to get involved." />
+  <link rel="icon" type="image/svg+xml" href="assets/avatar.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="ambient"></div>
+  <div class="grain"></div>
+  <div class="bg-orb o1"></div>
+  <div class="bg-orb o2"></div>
+  <div class="bg-orb o3"></div>
+  <div class="bg-sheen"></div>
+  <div id="particles"></div>
+
+  <!-- GREEN accent theme via "t-green" on .wrap -->
+  <div class="wrap t-green">
+    <div class="view">
+
+      <div class="page-top">
+        <a class="back-btn" href="index.html">← Back</a>
+      </div>
+
+      <div class="page-head">
+        <div class="plogo">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+        </div>
+        <h2>LIVE / STREAMING</h2>
+        <p class="sub">Stream · Schedule · Apply</p>
+      </div>
+
+      <!-- ================ STREAM SCHEDULE ================ -->
+      <!-- Drop a thumbnail <img> inside .bthumb, or leave the letter placeholder.
+           Add class "off" to a .banner to dim a day with no stream. -->
+      <div class="sched">
+        <p class="sched-label">This Week — Schedule</p>
+        <div class="banners">
+          <div class="banner"><div class="bthumb">MON</div><div class="bdate">Monday</div><div class="btime">8:00 PM</div></div>
+          <div class="banner"><div class="bthumb">WED</div><div class="bdate">Wednesday</div><div class="btime">8:00 PM</div></div>
+          <div class="banner"><div class="bthumb">FRI</div><div class="bdate">Friday</div><div class="btime">9:00 PM</div></div>
+          <div class="banner off"><div class="bthumb">SUN</div><div class="bdate">Sunday</div><div class="btime">Off</div></div>
+        </div>
+      </div>
+
+      <!-- =================== LINK CARDS =================== -->
+      <div class="links-col">
+
+        <a class="link-card premium" href="#" target="_blank" rel="noreferrer">
+          <span class="lead">
+            <span class="icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+            </span>
+            <span class="info">
+              <b><span class="live-dot"></span>Watch Live</b>
+              <span>I stream regularly — link your channel here.</span>
+            </span>
+          </span>
+          <span class="arrow">→</span>
+        </a>
+
+        <a class="link-card" href="#" target="_blank" rel="noreferrer">
+          <span class="info">
+            <b>Apply to Get Featured <span class="pill ghost">Form</span></b>
+            <span>Want to be part of a stream? Submit your application.</span>
+          </span>
+          <span class="arrow">→</span>
+        </a>
+
+        <a class="link-card" href="#" target="_blank" rel="noreferrer">
+          <span class="info">
+            <b>Community</b>
+            <span>Join the conversation.</span>
+          </span>
+          <span class="arrow">→</span>
+        </a>
+
+        <!-- Locked / coming-soon card (no link) -->
+        <div class="link-card locked">
+          <span class="info">
+            <b>🔒 Clips <span class="pill ghost">Coming Soon</span></b>
+            <span>Get featured for clipping content. Locked for now.</span>
+          </span>
+        </div>
+
+      </div>
+
+      <footer>
+        <div class="brand">© 2026 YOURBRAND — YOUR SLOGAN HERE</div>
+      </footer>
+
+    </div>
+  </div>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>
